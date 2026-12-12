@@ -1,6 +1,3 @@
-2026-11-02 05:44
-
-Tags: [[C++]] [[Projects]] 
 # One Lone Coder -Tetris
 ### Why is he using wstring instead of regular string?
 To support unicode. 
@@ -509,5 +506,6 @@ system("pause")
 
 # References
 Video tutorial: https://www.youtube.com/watch?v=8OK8_tHeCIA
+
 Git hub repo: https://github.com/OneLoneCoder/Javidx9/blob/master/SimplyCode/OneLoneCoder_Tetris.cpp
 
