@@ -1,0 +1,29 @@
+Code snippet
+# Visual Studio IDE & user-specific files
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build results (C# / .NET / C++)
+[Dd]ebug/
+[Rr]elease/
+build/
+x64/
+x86/
+ARM/
+ARM64/
+[Bb]in/
+[Oo]bj/
+bld/
+[Ll]og/
+[Ll]ogs/
+
+# Compiled binaries & debug symbols (optional, if generated outside bin/obj)
+*.exe
+*.dll
+*.pdb
+*.obj
+*.ilk
+*.pch
