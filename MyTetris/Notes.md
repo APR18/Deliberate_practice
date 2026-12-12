@@ -7,14 +7,17 @@ Assets are created using array of strings with a size of 7
 The reason why he does this is because otherwise he has to  create a different asset for each rotated piece. If he just uses a one dimensional array he will be able to use mathematical formulas to rotate each asset instead of creating new ones.
 
 ### Mathematical Formulas for rotation
-![[Pasted image 20261102074730.png|167]]Here in this picture you can see the 2 dimensional array of x rows and y columns.
+![text describing the image](1.png)
+
+Here in this picture you can see the 2 dimensional array of x rows and y columns.
 To find an index "i" in this array you have to use the formula 
 ***i = yw +x    (first element + yw +x)***
 if you look at the Y axis you can see that it increases 4 times as we progress through it so '**+4y**'
 similarly look at the X axis it increases by one so '**+x**'
 
 Let's look at it after rotating 90 degrees now 
-![[Pasted image 20261104111520.png|182]]if you look at X axis it decreases by 4 so '**(-4x)**' and the Y axis also decreases by 1 so '**1y**'
+![text describing the image](2.png)
+if you look at X axis it decreases by 4 so '**(-4x)**' and the Y axis also decreases by 1 so '**1y**'
 ***Formula = 12 + y - (4x)**
 **General formula = w(w-1) -y-wx***
 
@@ -114,12 +117,12 @@ for(int i =0; i<fieldwidth; i++)
 ```
 
 ### Checking if the piece fits a position (Collision Detection)
-![[Pasted image 20261110192752.png|163]]
+![text describing the image](3.png)
 To check if the tetromino asset is hitting any other asset or the wall what we do is essentially we loop through that tetromino array which is a 4 x 4 array. 
 Then check if a position has an **L'x'** value and a non zero value at the same time, if it does then that means there is another piece or a wall there and our current piece does not fit. 
 Look at the picture you can see '**x**' and  '**4**' collides which means it does not fit.
 The functions parameters are 
-![[Pasted image 20261110205631.png|202]]
+![text describing the image](4.png)
 tetromino piece, 
 rotation of the current piece (The index formula it is using)
 position x -> the x position of the first cell of the tetromino asset  (look at picture)
@@ -409,7 +412,7 @@ pField[px]
 
 ```
 
-![[Pasted image 20261203081223.png]]
+![Alt text describing the image](6.png)
 
 ```
 if(!vLines.empty())
