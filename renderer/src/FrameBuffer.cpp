@@ -2,6 +2,25 @@
 #include<algorithm>
 #include<fstream>
 
+namespace
+{
+	//writing the bytes in little endian to the file
+
+	void put_u16(std::ofstream& out, uint16_t v)
+	{
+		out.put(static_cast<char>(v & 0xFF));
+		out.put(static_cast<char> (v >> 8 & 0xFF));
+	}
+
+	void put_u32(std::ofstream& out, uint32_t v)
+	{
+		out.put(static_cast<char> (v & 0xFF));
+		out.put(static_cast<char>((v >> 8) & 0xFF));
+		out.put(static_cast<char>((v >> 16) & 0xFF));
+		out.put(static_cast<char>((v >> 24) & 0xFF));
+	}
+}
+
 FrameBuffer::FrameBuffer(int width, int height)
 	:width_(width),height_(height), pixels_(static_cast<size_t>(width)*height)
 { }
@@ -24,4 +43,44 @@ void FrameBuffer::clear(Color c)
 {
 	std::fill(pixels_.begin(), pixels_.end(), c);
 }
+
+
+
+bool FrameBuffer::save_bmp(const std::string& path)const
+{
+	const int row_bytes = width_ * 3;
+	const int padding = (4 - (row_bytes % 4)) % 4;
+	const int padded_row = row_bytes + padding;
+	const uint32_t pixel_bytes = static_cast<uint32_t>(padded_row) + static_cast<uint32_t>(height_);
+
+	//opening the file in binary mode
+	std::ofstream out(path, std::ios::binary);
+
+	if (!out)			// file does not exist
+		return false;
+
+	out.put('B');
+	out.put('M');
+	put_u32(out, 54 + pixel_bytes);
+	put_u16(out, 0);
+	put_u16(out, 0);
+	put_u32(out, 54);
+
+
+	put_u32(out, 40);
+	put_u32(out, width_);
+	put_u32(out, height_);
+	put_u16(out, 1);
+	put_u16(out, 24);
+	put_u32(out, 0);
+	put_u32(out, 0);
+	put_u32(out, 0);
+	put_u32(out, 0);
+	put_u32(out, 0);
+	put_u32(out, 0);
+
+	return true;
+}
+
+
 

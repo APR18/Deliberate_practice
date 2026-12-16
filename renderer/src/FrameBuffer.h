@@ -17,7 +17,7 @@ public:
 	Color get(int x, int y)const;
 	void clear(Color c);
 
-	bool save_bmp(const std::string& path);
+	bool save_bmp(const std::string& path)const;
 
 
 private:
