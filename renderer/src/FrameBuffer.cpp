@@ -51,7 +51,7 @@ bool FrameBuffer::save_bmp(const std::string& path)const
 	const int row_bytes = width_ * 3;
 	const int padding = (4 - (row_bytes % 4)) % 4;
 	const int padded_row = row_bytes + padding;
-	const uint32_t pixel_bytes = static_cast<uint32_t>(padded_row) + static_cast<uint32_t>(height_);
+	const uint32_t pixel_bytes = static_cast<uint32_t>(padded_row) * static_cast<uint32_t>(height_);
 
 	//opening the file in binary mode
 	std::ofstream out(path, std::ios::binary);
@@ -79,7 +79,20 @@ bool FrameBuffer::save_bmp(const std::string& path)const
 	put_u32(out, 0);
 	put_u32(out, 0);
 
-	return true;
+	for (int y = height_-1; y >= 0; y--)
+	{
+		for (int x = 0; x < width_; x++)
+		{
+			const Color c = pixels_[index(x, y)];
+			out.put(static_cast<char>(c.b));
+			out.put(static_cast<char>(c.g));
+			out.put(static_cast<char>(c.r));
+		}
+		for (int p = 0; p < padding; p++)
+			out.put(static_cast<char>(0));
+	}
+
+	return out.good();
 }
 
 
